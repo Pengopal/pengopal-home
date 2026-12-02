@@ -47,10 +47,11 @@ The primary button is navy with white text (15.5:1) and a drifting mosaic border
 
 ### What we've built
 
-A feature band for the studio's own products, each with real screenshots, facts taken only from its README, and links to the live demo and the code:
+A feature band for the studio's own products, newest first, each with real screenshots, facts taken only from its README, and links to the live demo and the code:
 
-- [**Tenantry**](https://github.com/mfurqanwork/tenantry-keycloak-multitenancy): multi-tenant sign-in on Keycloak ([live demo](https://tenantry.pengopal.com)).
+- [**PengEmployee**](https://github.com/Pengopal/peng-employee): who to hire first, what they earn locally and what they really cost, for small businesses in Canada, the US and the UK ([live demo](https://employee.pengopal.com)).
 - [**PengOPA**](https://github.com/Pengopal/peng-opa): business rules and access policies, decided in milliseconds, on Open Policy Agent ([live demo](https://opa.pengopal.com)).
+- [**Tenantry**](https://github.com/mfurqanwork/tenantry-keycloak-multitenancy): multi-tenant sign-in on Keycloak ([live demo](https://tenantry.pengopal.com)).
 
 Projects are typed data in `src/content/site.ts`, so the next one is a data entry, not a redesign.
 
@@ -213,6 +214,12 @@ node scripts/import-tenantry.mjs    # Tenantry screenshots
 
 ```bash
 node scripts/import-peng-opa.mjs    # PengOPA screenshots
+```
+
+```bash
+# PengEmployee screenshots and logo; the wordmark is outlined from Geist Medium
+# (dist/fonts/geist-sans/Geist-Medium.ttf in the tarball from `npm pack geist`)
+GEIST_TTF=path/to/Geist-Medium.ttf node scripts/import-peng-employee.mjs
 ```
 
 ```bash
