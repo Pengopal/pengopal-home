@@ -173,7 +173,7 @@ export const site: Site = {
       id: 'tenantry',
       name: 'Tenantry',
       logo: { src: '/work/tenantry/logo-dark.svg', width: 141, height: 32, alt: 'Tenantry' },
-      badge: 'v1.1.0 · MIT · live',
+      badge: 'v1.3.0 · MIT · live',
       pitch:
         'Multi-tenant sign-in, teams and branding for SaaS, built on Keycloak. Two tiers on one codebase, with isolation enforced at the token, the API and the database.',
       stats: [
