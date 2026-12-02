@@ -32,7 +32,7 @@ test('the page loads without errors and fits a phone screen', async ({ page }) =
   await page.route('https://challenges.cloudflare.com/**', (r) => r.abort());
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText('Software and AI, built end to end.');
-  for (const demo of ['https://tenantry.pengopal.com', 'https://opa.pengopal.com']) {
+  for (const demo of ['https://employee.pengopal.com', 'https://opa.pengopal.com', 'https://tenantry.pengopal.com']) {
     await expect(page.locator(`section#work a[href="${demo}"]`)).toBeVisible();
   }
 

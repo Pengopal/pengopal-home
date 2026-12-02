@@ -118,29 +118,29 @@ export const site: Site = {
   },
   projects: [
     {
-      id: 'tenantry',
-      name: 'Tenantry',
-      logo: { src: '/work/tenantry/logo-dark.svg', width: 141, height: 32, alt: 'Tenantry' },
-      badge: 'v1.1.0 · MIT · live',
+      id: 'peng-employee',
+      name: 'PengEmployee',
+      logo: { src: '/work/peng-employee/logo-dark.svg', width: 308, height: 58, alt: 'PengEmployee' },
+      badge: 'MIT · live',
       pitch:
-        'Multi-tenant sign-in, teams and branding for SaaS, built on Keycloak. Two tiers on one codebase, with isolation enforced at the token, the API and the database.',
+        'Who to hire first, what they earn near you, and what they really cost, for small businesses in Canada, the US and the UK. A few sentences about the business become an ordered hiring plan with local wages and the full yearly cost, from official government data.',
       stats: [
-        { value: '34', label: 'isolation guarantees tested in CI' },
-        { value: '2', label: 'tiers: shared realm or a realm each' },
-        { value: '1', label: 'codebase for both tiers' },
+        { value: '3', label: 'countries: Canada, the US and the UK' },
+        { value: '2', label: 'ways to plan: ranked or by budget' },
+        { value: '0', label: 'numbers made up by the AI' },
       ],
       tiers: [
-        { name: 'Standard', body: 'Organizations in one shared realm. Cheap, instant, one sign-on.' },
-        { name: 'Enterprise', body: 'A realm of their own, with apps, security rules and directory sync.' },
+        { name: 'Ranked', body: 'Who to hire first, next and as you grow, each with a one-line reason.' },
+        { name: 'Budget', body: 'Say what you can spend a month or a year, and see which roles fit now and which wait.' },
       ],
       links: {
-        demo: { label: 'Try the live demo', href: 'https://tenantry.pengopal.com' },
-        code: { label: 'View the code', href: 'https://github.com/mfurqanwork/tenantry-keycloak-multitenancy' },
+        demo: { label: 'Try the live demo', href: 'https://employee.pengopal.com' },
+        code: { label: 'View the code', href: 'https://github.com/Pengopal/peng-employee' },
       },
       shots: [
-        { src: '/work/tenantry/home.webp', alt: 'Tenantry home: workspace numbers for people, invites and projects, and the latest projects', width: 800, height: 444, role: 'main' },
-        { src: '/work/tenantry/search.webp', alt: 'Tenantry search across pages, people and projects', width: 800, height: 500, role: 'back' },
-        { src: '/work/tenantry/login-branded.webp', alt: "A workspace's own branded sign-in page, with company login first", width: 400, height: 388, role: 'front' },
+        { src: '/work/peng-employee/plan.webp', alt: 'A hiring plan for a bakery in Halifax: bakers first, with the local wage range and the yearly cost', width: 800, height: 500, role: 'main' },
+        { src: '/work/peng-employee/landing.webp', alt: 'PengEmployee home: know who to hire first and what they will cost, with an example plan for a retail bakery', width: 800, height: 500, role: 'back' },
+        { src: '/work/peng-employee/budget.webp', alt: 'Plan at a glance for a taco truck in Austin: the hires fit within a yearly budget, with save, print and start-over buttons', width: 400, height: 457, role: 'front' },
       ],
     },
     {
@@ -167,6 +167,32 @@ export const site: Site = {
         { src: '/work/peng-opa/home.webp', alt: 'PengOPA home: decisions today, allow rate, live policies, response time and a 14-day decision chart', width: 800, height: 500, role: 'main' },
         { src: '/work/peng-opa/editor.webp', alt: 'The policy editor: a checkout discount written as rules with conditions and outcomes', width: 800, height: 500, role: 'back' },
         { src: '/work/peng-opa/try-it.webp', alt: 'The Try it panel: a sample order is allowed with the gold loyalty discount', width: 400, height: 470, role: 'front' },
+      ],
+    },
+    {
+      id: 'tenantry',
+      name: 'Tenantry',
+      logo: { src: '/work/tenantry/logo-dark.svg', width: 141, height: 32, alt: 'Tenantry' },
+      badge: 'v1.1.0 · MIT · live',
+      pitch:
+        'Multi-tenant sign-in, teams and branding for SaaS, built on Keycloak. Two tiers on one codebase, with isolation enforced at the token, the API and the database.',
+      stats: [
+        { value: '34', label: 'isolation guarantees tested in CI' },
+        { value: '2', label: 'tiers: shared realm or a realm each' },
+        { value: '1', label: 'codebase for both tiers' },
+      ],
+      tiers: [
+        { name: 'Standard', body: 'Organizations in one shared realm. Cheap, instant, one sign-on.' },
+        { name: 'Enterprise', body: 'A realm of their own, with apps, security rules and directory sync.' },
+      ],
+      links: {
+        demo: { label: 'Try the live demo', href: 'https://tenantry.pengopal.com' },
+        code: { label: 'View the code', href: 'https://github.com/mfurqanwork/tenantry-keycloak-multitenancy' },
+      },
+      shots: [
+        { src: '/work/tenantry/home.webp', alt: 'Tenantry home: workspace numbers for people, invites and projects, and the latest projects', width: 800, height: 444, role: 'main' },
+        { src: '/work/tenantry/search.webp', alt: 'Tenantry search across pages, people and projects', width: 800, height: 500, role: 'back' },
+        { src: '/work/tenantry/login-branded.webp', alt: "A workspace's own branded sign-in page, with company login first", width: 400, height: 388, role: 'front' },
       ],
     },
   ],
