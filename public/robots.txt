@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# The contact form and the analytics relay only take POSTs from the page.
+Disallow: /api/
+Disallow: /ingest
 
 Sitemap: https://pengopal.com/sitemap-index.xml

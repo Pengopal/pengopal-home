@@ -7,7 +7,16 @@ export default defineConfig({
   output: 'static',
   // The CSS is small; inlining it removes a render-blocking request before first paint.
   build: { inlineStylesheets: 'always' },
-  integrations: [sitemap()],
+  // The index also lists each product's own sitemap, so one submission covers every Pengopal site.
+  integrations: [
+    sitemap({
+      customSitemaps: [
+        'https://employee.pengopal.com/sitemap.xml',
+        'https://opa.pengopal.com/sitemap.xml',
+        'https://tenantry.pengopal.com/sitemap.xml',
+      ],
+    }),
+  ],
   // Content Security Policy: Astro hashes every script and style it emits and writes the policy
   // into a <meta> tag. The Worker adds the parts a <meta> can't carry (frame-ancestors).
   security: {

@@ -125,6 +125,8 @@ A small test suite covers what would actually hurt if it broke, and runs on ever
 | Accessibility: WCAG 2.1 AA in light and dark | axe + Playwright | 1 |
 | Types | `astro check` + `tsc` | 0 errors |
 
+Search: `sitemap-index.xml` lists this site's pages and each product's own sitemap (PengEmployee, PengOPA, Tenantry), so one submission in Google Search Console covers every Pengopal site. `robots.txt` keeps crawlers off `/api/` and `/ingest`, which only take POSTs from the page.
+
 Lighthouse is run by hand before big changes (last run: 96 performance · 100 accessibility · 100 best practices · 100 SEO).
 
 ## Architecture

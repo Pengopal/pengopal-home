@@ -85,5 +85,11 @@ test('the 404 page, robots.txt and sitemap are served', async ({ page, request }
   expect(res?.status()).toBe(404);
   await expect(page.locator('main a[href="/"]')).toBeVisible();
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://pengopal.com/sitemap-index.xml');
-  expect((await request.get('/sitemap-index.xml')).status()).toBe(200);
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('Disallow: /api/');
+  const index = await request.get('/sitemap-index.xml');
+  expect(index.status()).toBe(200);
+  for (const product of ['employee', 'opa', 'tenantry']) {
+    expect(await index.text()).toContain(`<loc>https://${product}.pengopal.com/sitemap.xml</loc>`);
+  }
 });
