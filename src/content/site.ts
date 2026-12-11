@@ -1,7 +1,7 @@
 /**
- * All copy and links for pengopal.com (spec §3). Edit text here; components contain none.
+ * Main site copy and links. Interactive examples live in showcase.ts.
  * Never add: Pakistan / time zones, testimonials, client logos, invented stats, reply-time promises.
- * GitHub links only for a project's own public repository (Tenantry's). Project facts come from its README.
+ * GitHub links only for a project's own public repository. Project facts come from its README.
  */
 
 export type Anchor = `#${string}`;
@@ -17,8 +17,11 @@ export interface SectionHeading { eyebrow: string; title: string; highlight: str
 export interface Project {
   id: string;
   name: string;
+  tagline: string;
+  summary: string;
+  architecture: string;
+  stack: string[];
   logo: { src: string; width: number; height: number; alt: string };
-  badge: string;
   pitch: string;
   stats: { value: string; label: string }[];
   tiers?: { name: string; body: string }[];
@@ -35,16 +38,9 @@ export interface Site {
   nav: { label: string; href: Anchor }[];
   hero: { lead: string; highlight: string; sub: string; primary: Cta; secondary: Cta };
   services: Service[];
-  /** Words shown inside the decorative service scenes (aria-hidden; illustrative only). */
-  scenes: {
-    web: { chip: string };
-    ai: { question: string; answerLead: string; answerHighlight: string; answerTail: string };
-    identity: { tenants: string[]; enterprise: string; guard: string };
-  };
   projects: Project[];
-  sections: { work: SectionHeading; services: SectionHeading; process: SectionHeading; nextProject: string };
-  /** marks: the short labels in each step's decorative mini visual (day 1, week 1, …). */
-  process: { steps: { title: string; body: string; mark: string }[]; note: string };
+  sections: { work: string; services: SectionHeading; process: SectionHeading };
+  process: { steps: { title: string; body: string; detail: string }[]; note: string };
   contact: {
     heading: string;
     line: string;
@@ -81,73 +77,44 @@ export const site: Site = {
   nav: [
     { label: 'Work', href: '#work' },
     { label: 'Services', href: '#services' },
-    { label: 'How we work', href: '#how-we-work' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Process', href: '#how-we-work' },
   ],
   hero: {
     lead: 'Software and AI,',
     highlight: 'built end to end.',
-    sub: SUB,
+    sub: 'We design, build and run web apps, AI tools and secure SaaS products.',
     primary: { label: 'Start a project', href: '#contact' },
-    secondary: { label: "See what we're building", href: '#work' },
+    secondary: { label: 'Explore our work', href: '#work' },
   },
   services: [
     {
       id: 'web',
       title: 'Web apps & SaaS',
-      outcome: 'Product-ready web apps, from first screen to production deploy.',
+      outcome: 'Take a web app from its first screen to production.',
       deliverables: ['React + TypeScript frontends', 'NestJS or FastAPI backends', 'Postgres and Docker deploys'],
     },
     {
       id: 'ai',
       title: 'AI features',
-      outcome: 'AI that answers from your own data, not guesses.',
+      outcome: 'Help users find answers in your documents and check the sources.',
       deliverables: ['RAG search over your documents', 'Chat assistants', 'Document extraction, including Arabic'],
     },
     {
       id: 'identity',
-      title: 'Identity & multi-tenant SaaS',
-      outcome: 'Sign-in, tenants and permissions done right from day one.',
+      title: 'Identity & access',
+      outcome: 'Give each customer a secure workspace with its own sign-in and permissions.',
       deliverables: ['Keycloak SSO', 'Organizations and role-based access', 'Enterprise SSO for your customers'],
     },
   ],
-  scenes: {
-    web: { chip: '<App /> → prod' },
-    ai: { question: "What's our refund policy?", answerLead: 'Refunds within', answerHighlight: '30 days', answerTail: ', per section 4.2' },
-    identity: { tenants: ['acme', 'globex', 'initech', 'umbrella', 'soylent'], enterprise: 'ent', guard: 'one guard' },
-  },
   projects: [
-    {
-      id: 'peng-employee',
-      name: 'PengEmployee',
-      logo: { src: '/work/peng-employee/logo-dark.svg', width: 308, height: 58, alt: 'PengEmployee' },
-      badge: 'MIT · live',
-      pitch:
-        'Who to hire first, what they earn near you, and what they really cost, for small businesses in Canada, the US and the UK. A few sentences about the business become an ordered hiring plan with local wages and the full yearly cost, from official government data.',
-      stats: [
-        { value: '3', label: 'countries: Canada, the US and the UK' },
-        { value: '2', label: 'ways to plan: ranked or by budget' },
-        { value: '0', label: 'numbers made up by the AI' },
-      ],
-      tiers: [
-        { name: 'Ranked', body: 'Who to hire first, next and as you grow, each with a one-line reason.' },
-        { name: 'Budget', body: 'Say what you can spend a month or a year, and see which roles fit now and which wait.' },
-      ],
-      links: {
-        demo: { label: 'Try the live demo', href: 'https://employee.pengopal.com' },
-        code: { label: 'View the code', href: 'https://github.com/Pengopal/peng-employee' },
-      },
-      shots: [
-        { src: '/work/peng-employee/plan.webp', alt: 'A hiring plan for a bakery in Halifax: bakers first, with the local wage range and the yearly cost', width: 800, height: 500, role: 'main' },
-        { src: '/work/peng-employee/landing.webp', alt: 'PengEmployee home: know who to hire first and what they will cost, with an example plan for a retail bakery', width: 800, height: 500, role: 'back' },
-        { src: '/work/peng-employee/budget.webp', alt: 'Plan at a glance for a taco truck in Austin: the hires fit within a yearly budget, with save, print and start-over buttons', width: 400, height: 457, role: 'front' },
-      ],
-    },
     {
       id: 'peng-opa',
       name: 'PengOPA',
+      tagline: 'Write a rule. Test a decision.',
+      summary: 'Operations teams set discounts and access rules in plain language. Your app gets a decision in one API call.',
+      architecture: 'The editor stores rules as structured data. When you publish, the API compiles them to Rego and sends them to Open Policy Agent. Each decision goes into an audit log.',
+      stack: ['React', 'NestJS', 'Open Policy Agent', 'PostgreSQL'],
       logo: { src: '/work/peng-opa/logo-dark.svg', width: 228, height: 58, alt: 'PengOPA' },
-      badge: 'v1 · live',
       pitch:
         'Business rules and access policies, decided in milliseconds. A multi-tenant policy manager built on Open Policy Agent: ops staff write rules as plain sentences, and your systems ask one endpoint for the decision.',
       stats: [
@@ -160,8 +127,8 @@ export const site: Site = {
         { name: 'For engineers', body: 'One call returns allow or deny, the reason and any results, such as a discount. No Rego to write.' },
       ],
       links: {
-        demo: { label: 'Try the live demo', href: 'https://opa.pengopal.com' },
-        code: { label: 'View the code', href: 'https://github.com/Pengopal/peng-opa' },
+        demo: { label: 'Live demo', href: 'https://opa.pengopal.com' },
+        code: { label: 'View code', href: 'https://github.com/Pengopal/peng-opa' },
       },
       shots: [
         { src: '/work/peng-opa/home.webp', alt: 'PengOPA home: decisions today, allow rate, live policies, response time and a 14-day decision chart', width: 800, height: 500, role: 'main' },
@@ -170,10 +137,42 @@ export const site: Site = {
       ],
     },
     {
+      id: 'peng-employee',
+      name: 'PengEmployee',
+      tagline: 'Who should you hire first?',
+      summary: 'Describe your business to get a hiring plan with local wages and yearly costs for each role in Canada, the US or the UK.',
+      architecture: 'A Cloudflare Worker searches occupations by country. A language model ranks the matches and explains the choices. The app calculates costs from published wage data stored in D1.',
+      stack: ['React', 'TypeScript', 'Cloudflare Workers', 'Workers AI', 'D1'],
+      logo: { src: '/work/peng-employee/logo-dark.svg', width: 308, height: 58, alt: 'PengEmployee' },
+      pitch:
+        'Who to hire first, what they earn near you, and what they really cost, for small businesses in Canada, the US and the UK. A few sentences about the business become an ordered hiring plan with local wages and the full yearly cost, from official government data.',
+      stats: [
+        { value: '3', label: 'countries: Canada, the US and the UK' },
+        { value: '2', label: 'ways to plan: ranked or by budget' },
+        { value: '0', label: 'numbers made up by the AI' },
+      ],
+      tiers: [
+        { name: 'Ranked', body: 'Who to hire first, next and as you grow, each with a one-line reason.' },
+        { name: 'Budget', body: 'Say what you can spend a month or a year, and see which roles fit now and which wait.' },
+      ],
+      links: {
+        demo: { label: 'Live demo', href: 'https://employee.pengopal.com' },
+        code: { label: 'View code', href: 'https://github.com/Pengopal/peng-employee' },
+      },
+      shots: [
+        { src: '/work/peng-employee/plan.webp', alt: 'A hiring plan for a bakery in Halifax: bakers first, with the local wage range and the yearly cost', width: 800, height: 500, role: 'main' },
+        { src: '/work/peng-employee/landing.webp', alt: 'PengEmployee home: know who to hire first and what they will cost, with an example plan for a retail bakery', width: 800, height: 500, role: 'back' },
+        { src: '/work/peng-employee/budget.webp', alt: 'Plan at a glance for a taco truck in Austin: the hires fit within a yearly budget, with save, print and start-over buttons', width: 400, height: 457, role: 'front' },
+      ],
+    },
+    {
       id: 'tenantry',
       name: 'Tenantry',
+      tagline: 'One app, a workspace for every team.',
+      summary: 'Give each customer a branded sign-in screen, single sign-on and control over who can access their workspace.',
+      architecture: 'The subdomain identifies the workspace. A NestJS guard checks the sign-in token against that workspace. PostgreSQL row-level security enforces the same boundary when the app reads or writes data.',
+      stack: ['React', 'NestJS', 'Keycloak', 'PostgreSQL'],
       logo: { src: '/work/tenantry/logo-dark.svg', width: 141, height: 32, alt: 'Tenantry' },
-      badge: 'v1.3.0 · MIT · live',
       pitch:
         'Multi-tenant sign-in, teams and branding for SaaS, built on Keycloak. Two tiers on one codebase, with isolation enforced at the token, the API and the database.',
       stats: [
@@ -186,8 +185,8 @@ export const site: Site = {
         { name: 'Enterprise', body: 'A realm of their own, with apps, security rules and directory sync.' },
       ],
       links: {
-        demo: { label: 'Try the live demo', href: 'https://tenantry.pengopal.com' },
-        code: { label: 'View the code', href: 'https://github.com/mfurqanwork/tenantry-keycloak-multitenancy' },
+        demo: { label: 'Live demo', href: 'https://tenantry.pengopal.com' },
+        code: { label: 'View code', href: 'https://github.com/mfurqanwork/tenantry-keycloak-multitenancy' },
       },
       shots: [
         { src: '/work/tenantry/home.webp', alt: 'Tenantry home: workspace numbers for people, invites and projects, and the latest projects', width: 800, height: 444, role: 'main' },
@@ -197,19 +196,18 @@ export const site: Site = {
     },
   ],
   sections: {
-    work: { eyebrow: "What we've built", title: 'Products we design, build', highlight: 'and run.' },
+    work: 'Selected work',
     services: { eyebrow: 'Services', title: 'What we build', highlight: 'for you.' },
     process: { eyebrow: 'How we work', title: 'From first call to', highlight: 'production.' },
-    nextProject: 'Next project — space reserved',
   },
   process: {
     steps: [
-      { title: 'Discovery call', body: 'Understand the product, users and constraints.', mark: 'day 1' },
-      { title: 'Plan & estimate', body: 'Written scope, milestones and price before any code.', mark: 'week 1' },
-      { title: 'Build in weekly milestones', body: 'Working software every week, with a short written update.', mark: 'weekly' },
-      { title: 'Launch & support', body: 'Deploy, hand over, and stay on for fixes and next steps.', mark: 'live' },
+      { title: 'Discovery call', body: 'Understand the product, users and constraints.', detail: 'We walk through one real user journey and decide what the first release needs to do.' },
+      { title: 'Plan & estimate', body: 'Written scope, milestones and price before any code.', detail: 'You review the scope, what each milestone delivers and how we will check that it works.' },
+      { title: 'Weekly builds', body: 'Working software every week, with a short written update.', detail: 'Try each change as we build it. Your feedback shapes the next milestone.' },
+      { title: 'Launch & support', body: 'Deploy, hand over, and stay on for fixes and next steps.', detail: 'We walk you through the deployment and agree on what support you need after launch.' },
     ],
-    note: 'You talk directly to the engineer building your product. No hand-offs, no account managers.',
+    note: 'You work directly with the engineer building your product.',
   },
   contact: {
     heading: 'Start a project',

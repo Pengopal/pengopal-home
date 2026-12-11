@@ -101,7 +101,7 @@ const b = c.band;
       if (name && !form.hidden) name.focus();
     };
     // The band's button, and every "Start a project" button that points at the contact section.
-    document.querySelectorAll<HTMLElement>('[data-open-contact], a.btn--primary[href="#contact"]').forEach((el) =>
+    document.querySelectorAll<HTMLElement>('[data-open-contact], a.btn--primary[href$="#contact"]').forEach((el) =>
       el.addEventListener('click', (e) => {
         e.preventDefault();
         open(el);
@@ -124,7 +124,7 @@ const b = c.band;
   /* A quiet band, not a full section (spec v2 §3.4). */
   .contact-band { border-top: var(--border-w) solid var(--border); padding-block: var(--space-8); }
   .contact-band__inner { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: center; justify-content: space-between; }
-  .contact-band__title { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+  .contact-band__title { font-size: var(--fs-h2); line-height: var(--lh-h2); }
   .contact-band__line { margin: var(--space-2) 0 0; color: var(--muted); }
   .contact-band__line a { color: var(--text); font-weight: var(--fw-strong); }
 

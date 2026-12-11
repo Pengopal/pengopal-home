@@ -1,0 +1,190 @@
+---
+import { checkout, bakery, workspace } from '../content/showcase';
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<div class="preview" data-demo={id} hidden>
+  {id === 'peng-opa' && (
+    <form data-checkout>
+      <h4>{checkout.title}</h4>
+      <div class="rules">
+        <div><b>WHEN</b> <span>Customer tier</span> is
+          <select name="tier" aria-label={checkout.ruleTier}>
+            {checkout.tiers.map(t => <option>{t}</option>)}
+          </select>
+        </div>
+        <div><b>AND</b> <span>Order total</span> ≥
+          <label>$<input name="minimum" type="number" aria-label={checkout.threshold} min="0" max="99999" value="200" required /></label>
+        </div>
+        <div><b>THEN</b> <span>Discount</span>
+          <label><input name="discount" type="number" aria-label={checkout.discount} min="1" max="100" value="15" required />%</label>
+        </div>
+      </div>
+      <div class="test">
+        <strong>{checkout.example}</strong>
+        <select name="customer" aria-label={checkout.testTier}>
+          {checkout.tiers.map(t => <option>{t}</option>)}
+        </select>
+        <label>$<input name="total" type="number" min="0" max="99999" step=".01" value="250" aria-label={checkout.total} required /></label>
+        <button type="submit"><span aria-hidden="true">▷</span> {checkout.run}</button>
+      </div>
+      <output class="result" aria-live="polite"></output>
+    </form>
+  )}
+  {id === 'peng-employee' && (
+    <div data-bakery>
+      <h4>{bakery.title}</h4>
+      <div class="location"><strong>{bakery.role}</strong> {bakery.location}</div>
+      <label class="slider">{bakery.pay}<span data-rate></span>
+        <input type="range" name="rate" min="17" max="25.7" step="0.1" value="17" />
+      </label>
+      <label class="slider">{bakery.hours}<span data-hours></span>
+        <input type="range" name="hours" min="1" max="40" step="1" value="40" />
+      </label>
+      <output class="result" aria-live="polite"></output>
+      <small>{bakery.note}</small>
+    </div>
+  )}
+  {id === 'tenantry' && (
+    <div data-workspace>
+      <h4>{workspace.title}</h4>
+      <div class="companies" role="group" aria-label={workspace.select}>
+        {workspace.companies.map((company, i) => (
+          <button type="button" aria-pressed={i === 0}>{company.name}</button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        {workspace.companies.map((company, i) => (
+          <div class="login" hidden={i !== 0}>
+            <small>{workspace.preview}</small>
+            <strong><i aria-hidden="true">{company.symbol}</i>{company.name}</strong>
+            <span>{workspace.login} {company.provider}</span>
+            <small>{company.domain}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+</div>
+
+<script>
+  import { bakery, checkout } from '../content/showcase';
+  const policy = document.querySelector<HTMLFormElement>('[data-checkout]');
+  if (policy) {
+    const result = policy.querySelector('output')!;
+    const run = () => {
+      const data = new FormData(policy);
+      const allowed = data.get('tier') === data.get('customer')
+        && Number(data.get('total')) >= Number(data.get('minimum'));
+      result.dataset.state = allowed ? 'success' : 'declined';
+      result.value = allowed ? `✓  ${checkout.allowed} · ${data.get('discount')}% discount` : `${checkout.declined} · 0% discount`;
+    };
+    policy.addEventListener('input', () => {
+      result.dataset.state = 'pending';
+      result.value = checkout.updated;
+    });
+    policy.addEventListener('submit', event => {
+      event.preventDefault();
+      run();
+    });
+    run();
+  }
+
+  const budget = document.querySelector<HTMLElement>('[data-bakery]');
+  if (budget) {
+    const wage = budget.querySelector<HTMLInputElement>('[name="rate"]')!;
+    const hours = budget.querySelector<HTMLInputElement>('[name="hours"]')!;
+    const annual = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' });
+    const calculate = () => {
+      const cost = wage.valueAsNumber * hours.valueAsNumber * 52;
+      budget.querySelector('[data-rate]')!.textContent = annual.format(wage.valueAsNumber);
+      budget.querySelector('[data-hours]')!.textContent = hours.value;
+      budget.querySelector('output')!.value = `${bakery.estimate} · ${annual.format(cost)} CAD`;
+    };
+    budget.addEventListener('input', calculate);
+    calculate();
+  }
+
+  const companies = document.querySelectorAll<HTMLButtonElement>('[data-workspace] button');
+  const previews = document.querySelectorAll<HTMLElement>('[data-workspace] .login');
+  companies.forEach((company, index) => {
+    company.addEventListener('click', () => {
+      companies.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+        previews[i].hidden = i !== index;
+      });
+    });
+  });
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach(demo => { demo.hidden = false; });
+</script>
+
+<style>
+  .preview {
+    --line: #344862; --sky: var(--project-accent); --green: #8ff0cc;
+    position: relative; padding: clamp(1rem, 2.3vw, 2rem); background: linear-gradient(115deg, #101e37, #0a1224 75%);
+    box-shadow: 0 20px 60px #020617a6, 0 0 50px #087aff28, inset 0 1px 0 #ffffff12;
+    border: 1px solid #5189b5; border-radius: 18px; font-size: clamp(.9rem, 1.2vw, 1.06rem);
+  }
+  h4 {
+    display: flex; align-items: center; gap: .65em; margin: 0; border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem; font-size: 1.3em; line-height: 1.3; letter-spacing: -.03em;
+  }
+  h4::before {
+    content: ''; width: .83em; height: .83em; transform: skewX(-14deg); border-radius: .22em;
+    background: linear-gradient(145deg, #b1f6ff, #29b9ff 62%, #667fff);
+  }
+  input, select, button { font: inherit; min-width: 0; }
+  select, .rules label, .test label, button {
+    color: var(--sky); font-family: var(--font-mono); background: #101e33;
+    border: 1px solid #607590; border-radius: 7px; padding: .4em .75em; line-height: 1.45;
+  }
+  select, button, input[type="range"] { cursor: pointer; }
+  input[type="number"] {
+    appearance: textfield; width: 5ch; padding: 0; color: inherit; border: 0; background: transparent;
+  }
+  input[name="discount"] { width: 3ch; }
+  input[name="total"] { width: 8ch; }
+  input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; }
+  .rules { display: grid; gap: .75em; padding: 1.25em 0; font-family: var(--font-mono); }
+  .rules div, .test, .companies { display: flex; gap: .85em; align-items: center; }
+  .rules b { width: 4.2ch; font-size: .9em; }
+  .rules span { color: var(--sky); }
+  .test { padding: 1.2em 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .test strong { font-weight: 500; margin-right: auto; }
+  button { font-family: var(--font-body); font-weight: 700; padding-inline: 1.25em; }
+  button[type="submit"], button[aria-pressed="true"] { background: var(--sky); color: var(--feature-bg); border-color: transparent; }
+  button:hover { border-color: white; }
+  button[type="submit"]:hover { background: white; }
+  .result {
+    display: block; border: 1px solid #277765; background: #10322f; color: var(--green);
+    padding: .75em 1em; font: 500 .95em/1.5 var(--font-mono); border-radius: 8px;
+  }
+  .result[data-state="pending"] { color: #d2def3; border-color: var(--line); background: #111f34; }
+  .result[data-state="declined"] { color: #ffdb98; border-color: #9c763c; background: #382919; }
+  .location { display: flex; justify-content: space-between; padding-block: 1rem; }
+  .slider { display: grid; grid-template-columns: 1fr auto; margin-bottom: 1rem; }
+  .slider span { color: var(--sky); font-family: var(--font-mono); }
+  .slider input { grid-column: 1/-1; margin: 0; height: 2rem; accent-color: var(--sky); }
+  small { display: block; color: var(--feature-muted); margin-top: .75rem; }
+  .companies { margin: 1.25rem 0; justify-content: center; }
+  .login { --brand: #82ccff; text-align: center; background: #ffffff08; border-radius: 10px; padding: 1.1rem; }
+  .login:nth-child(2) { --brand: #b8a4ff; }
+  .login small:first-child { margin: 0; }
+  .login strong { display: flex; align-items: center; gap: .5rem; justify-content: center; font-size: 1.55em; margin-block: .8rem; }
+  .login i { background: var(--brand); color: #08162e; border-radius: .3em; width: 1.65em; font-style: normal; }
+  .login span { display: block; width: fit-content; margin: auto; border: 1px solid var(--brand); color: var(--brand); padding: .5rem 1.5rem; border-radius: 8px; }
+  @media (max-width: 35rem), (min-width: 56rem) and (max-width: 66rem) {
+    .test strong { width: 100%; }
+    .test { justify-content: space-between; }
+    .rules div, .test { gap: .5em; }
+    .rules, .test { font-size: clamp(.74rem, 3.3vw, .9rem); }
+    select, .rules label, .test label, button { padding: .65em .45em; }
+    .companies button { padding-inline: 1.25em; }
+    .test button { flex-grow: 1; }
+  }
+  @media (max-width: 22rem) {
+    .rules div { flex-wrap: wrap; }
+    .test { gap: .3em; }
+    .result { font-size: .8em; }
+  }
+</style>

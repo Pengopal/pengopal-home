@@ -14,7 +14,9 @@ import { site } from '../content/site';
           {site.nav.map((item) => <li><a href={`${base}${item.href}`}>{item.label}</a></li>)}
         </ul>
       </nav>
-      <a class="btn btn--primary" href={`${base}${site.hero.primary.href}`} data-track="cta_clicked" data-track-location="header" data-track-cta="primary">{site.hero.primary.label}</a>
+      <a class="btn btn--primary" href={`${base}${site.hero.primary.href}`} data-track="cta_clicked" data-track-location="header" data-track-cta="primary">
+        {site.hero.primary.label} <span aria-hidden="true">↗</span>
+      </a>
     </div>
     <div class="site-header__tools">
       <ThemeToggle />
@@ -33,14 +35,16 @@ import { site } from '../content/site';
 
 <style>
   .site-header {
-    position: sticky; top: 0; z-index: 50;
+    position: sticky; top: 0; z-index: 50; background: var(--bg); font-size: 1rem;
     border-bottom: var(--border-w) solid transparent;
-    transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+    transition: border-color var(--dur-1) var(--ease-out);
   }
   .site-header[data-scrolled='true'],
   .site-header[data-menu-open='true'] { background: var(--bg); border-bottom-color: var(--border); }
-  .site-header__bar { display: flex; align-items: center; gap: var(--space-5); min-height: var(--header-h); }
+  .site-header__bar { display: flex; align-items: center; gap: clamp(8px, 1.25vw, 20px); min-height: var(--header-h); }
   .site-header__home { display: inline-flex; margin-right: auto; }
+  .site-header__links a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  @media (max-width: 23rem) { .site-header { --logo-h: 32px; } }
   .site-header__tools { display: flex; align-items: center; gap: var(--space-2); }
   .site-header__links { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
   .site-header__links a {

@@ -8,7 +8,6 @@
 
 [![Astro](https://img.shields.io/badge/Astro-bc52ee?logo=astro&logoColor=white)](https://astro.build/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-f38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Turnstile](https://img.shields.io/badge/Turnstile-f38020?logo=cloudflare&logoColor=white)](https://www.cloudflare.com/products/turnstile/)
 [![Vitest](https://img.shields.io/badge/Vitest-6e9f18?logo=vitest&logoColor=white)](https://vitest.dev/)
@@ -22,50 +21,31 @@
 
 ## What it is
 
-A single page that shows what Pengopal builds. It leads with real work, not borrowed credibility: no stock photos, invented stats, testimonials or client logos. Everything shown is real, or clearly labelled as reserved.
-
-The brand comes straight from the logo. The penguin's opal wake becomes a live 3D stream of code, and the opal colours are sampled from the logo's pixels, never hand-picked.
+Pengopal's homepage introduces the studio and lets visitors try three product workflows. Each product has a case study with screenshots, architecture, source code and a link to the live app.
 
 ## Features
 
-### A code stream from the penguin's wake
+### Opal flight
 
-The hero's opal wake becomes a stream of code characters in real 3D depth (Three.js). The stream tilts with the mouse, and characters ease aside from the cursor.
-
-**The page always paints first.** A server-rendered still of the same stream appears before any JavaScript runs. The 3D starts only after load, on desktop, with motion allowed and WebGL available. Everyone else keeps the still version.
-
-### The Opal Mosaic
-
-The highlighted words and the primary buttons use **Opal Mosaic**, a faceted texture generated from the real pixels of the logo's "opal" letters.
-
-- A test checks that 95% of the texture reaches 3:1 contrast on white and on navy.
-- A gradient fallback keeps the text visible if the texture never loads.
-
-The primary button is navy with white text (15.5:1) and a drifting mosaic border.
+A transparent WebP illustration renders with the page in light and dark themes. The penguin moves gently after the page loads when motion is enabled.
 
 ![Dark mode](docs/images/hero-dark.png)
 
 ### What we've built
 
-A feature band for the studio's own products, newest first, each with real screenshots, facts taken only from its README, and links to the live demo and the code:
+The project tabs switch between a checkout policy, a bakery wage calculator and a branded sign-in preview. The examples run in the browser using sample data.
 
 - [**PengEmployee**](https://github.com/Pengopal/peng-employee): who to hire first, what they earn locally and what they really cost, for small businesses in Canada, the US and the UK ([live demo](https://employee.pengopal.com)).
 - [**PengOPA**](https://github.com/Pengopal/peng-opa): business rules and access policies, decided in milliseconds, on Open Policy Agent ([live demo](https://opa.pengopal.com)).
 - [**Tenantry**](https://github.com/mfurqanwork/tenantry-keycloak-multitenancy): multi-tenant sign-in on Keycloak ([live demo](https://tenantry.pengopal.com)).
 
-Projects are typed data in `src/content/site.ts`, so the next one is a data entry, not a redesign.
+Project content lives in `src/content/site.ts`. The homepage previews use `src/components/ProjectDemo.astro` and `src/content/showcase.ts`.
 
 ![What we've built](docs/images/work.png)
 
-### Services, as small scenes
+### Services
 
-Each service has a small scene that plays once when it scrolls into view:
-
-- an app window shipping to production;
-- an assistant answering from a document;
-- tenants wired through one guard.
-
-The scenes are decorative and hidden from assistive technology. The headings and lists carry the meaning.
+Three opal illustrations introduce web apps, AI features and identity management.
 
 ![Services](docs/images/services.png)
 
@@ -148,7 +128,7 @@ flowchart LR
   worker --> email --> inbox([Owner's inbox])
 ```
 
-- **The page is static.** Astro renders everything at build time. JavaScript adds only the 3D stream, motion, the dialog and the form.
+- **The page is static.** Astro renders everything at build time. JavaScript adds interactive previews, motion, theme controls and the contact dialog.
 - **One Worker** serves the assets and handles `POST /api/contact`. The handler is a pure function with injected Turnstile and mail dependencies, so it is unit-tested without Cloudflare.
 - **Secrets never live in the repository:** `TURNSTILE_SECRET` and `CONTACT_TO` are Worker secrets.
 
@@ -159,9 +139,9 @@ flowchart LR
 | All page text, links and project data | `src/content/site.ts` |
 | Colours, type, spacing, motion, the mosaic | `src/styles/tokens.css` |
 | Shared styles (buttons, opal text, focus ring) | `src/styles/global.css` |
-| One component per section, plus the service scenes | `src/components/`, `src/components/scenes/` |
-| The 3D code stream (the only file that imports three.js) | `src/codestream/mount.ts` |
-| Motion helpers (reveal, scenes, timeline rail) | `src/motion/` |
+| Homepage components | `src/components/` |
+| Product case studies | `src/pages/work/[project].astro` |
+| Motion helpers (reveal, contact burst, timeline rail) | `src/motion/` |
 | Contact form server side | `worker/` |
 | Brand asset generators | `scripts/` |
 | Design specs and implementation plans | `docs/superpowers/` |
@@ -207,7 +187,7 @@ npm run assets                      # Opal Mosaic texture, dark logo, share imag
 ```
 
 ```bash
-node scripts/sample-palette.mjs     # code-stream colours, sampled from the logo
+node scripts/sample-palette.mjs     # contact burst colours, sampled from the logo
 ```
 
 ```bash
