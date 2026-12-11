@@ -1,7 +1,10 @@
 import { STREAM_PALETTE } from '../codestream/palette.generated';
-import { GLYPHS } from '../codestream/stream';
 import { prefersReducedMotion } from './reveal';
 
+const GLYPHS: readonly string[] = [
+  '{', '}', '<', '>', '/', '=', ';', '(', ')', '[', ']', '0', '1',
+  '=>', '&&', '||', '#', '@', 'λ', 'const', 'await', 'SSO', 'RAG',
+];
 const COUNT = 60;
 
 /** A one-off burst of opal code characters from an element (spec §3.6, on a successful send). */

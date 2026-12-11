@@ -1,8 +1,6 @@
 ---
 import { site } from '../content/site';
 const h = site.sections.process;
-// Each step's mini visual: a first commit, a second, milestone bars, then live.
-const kinds = ['day', 'week', 'bars', 'live'] as const;
 ---
 <section id="how-we-work" class="section process" aria-labelledby="process-title">
   <div class="container">
@@ -15,21 +13,11 @@ const kinds = ['day', 'week', 'bars', 'live'] as const;
         <li class="process__step">
           <span class="process__node" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div class="process__panel">
-            <h3>{step.title}</h3>
+            <details>
+              <summary>{step.title}</summary>
+              <p>{step.detail}</p>
+            </details>
             <p>{step.body}</p>
-            <div class={`process__mini process__mini--${kinds[i]}`} aria-hidden="true">
-              {kinds[i] === 'bars' ? (
-                <span class="mini-bars"><i></i><i></i><i></i><i></i><i></i></span>
-              ) : (
-                <>
-                  <span class="mini-mark">{step.mark}</span>
-                  <span class="mini-line">
-                    {kinds[i] === 'week' && <i class="mini-dot mini-dot--early"></i>}
-                    <i class="mini-dot"></i>
-                  </span>
-                </>
-              )}
-            </div>
           </div>
         </li>
       ))}
@@ -40,7 +28,7 @@ const kinds = ['day', 'week', 'bars', 'live'] as const;
 <script>
   import { initCommitLine } from '../motion/commitLine';
   const list = document.querySelector<HTMLOListElement>('[data-commit-line]');
-  const wide = window.matchMedia('(min-width: 48rem)');
+  const wide = window.matchMedia('(min-width: 64rem)');
   if (list) initCommitLine(list, () => (wide.matches ? 'x' : 'y'));
 </script>
 
@@ -77,36 +65,25 @@ const kinds = ['day', 'week', 'bars', 'live'] as const;
 
   .process__panel {
     background: var(--surface); border: var(--border-w) solid var(--border); border-radius: var(--radius-card);
-    padding: var(--space-5); display: grid; gap: var(--space-2);
+    padding: var(--space-5); display: grid; align-content: start; gap: var(--space-2);
   }
   .process__panel p { margin: 0; color: var(--muted); }
 
-  /* Mini visuals: decorative; milestone bars fill with the mosaic once their step is reached. */
-  .process__mini { position: relative; height: var(--space-7); margin-top: var(--space-2); border-radius: var(--radius-control); background: var(--bg-soft); overflow: hidden; }
-  .mini-mark { position: absolute; left: var(--space-3); top: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-tiny); color: var(--muted); }
-  .mini-line { position: absolute; left: var(--space-3); right: var(--space-3); bottom: var(--space-3); height: var(--focus-w); background: var(--control-border); }
-  .mini-dot { position: absolute; top: calc(-1 * var(--space-1)); left: 30%; width: var(--space-3); height: var(--space-3); border-radius: var(--radius-round); background: var(--node-on); }
-  .mini-dot--early { left: 12%; }
-  .process__mini--week .mini-dot:not(.mini-dot--early) { left: 55%; }
-  .process__mini--live .mini-dot { left: 80%; background: var(--opal-blue); }
-  .mini-bars { position: absolute; inset: var(--space-2) var(--space-3); display: flex; gap: var(--space-1); align-items: flex-end; }
-  .mini-bars i { flex: 1; border-radius: var(--space-1); background: var(--control-border); }
-  .mini-bars i:nth-child(1) { height: 40%; }
-  .mini-bars i:nth-child(2) { height: 55%; }
-  .mini-bars i:nth-child(3) { height: 70%; }
-  .mini-bars i:nth-child(4) { height: 85%; }
-  .mini-bars i:nth-child(5) { height: 100%; }
-  .process__step[data-reached='true'] .mini-bars i:nth-child(-n + 3) { background: var(--opal-mosaic) 0 0 / var(--opal-mosaic-size-border) auto; }
-
-  @media (min-width: 48rem) {
+  summary {
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    cursor: pointer; list-style: none; font-size: 1.125rem; font-weight: 700; letter-spacing: -.035em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+  details[open] summary::after { content: '\2212'; }
+  details[open] p { margin-block: .75rem; }
+  @media (min-width: 64rem) {
     .process__steps { grid-template-columns: repeat(4, 1fr); gap: var(--space-5); padding: 0; }
     .process__steps::before, .process__steps::after {
       left: 0; right: 0; top: calc(var(--node-size) / 2 - var(--rail-w) / 2); bottom: auto; width: auto; height: var(--rail-w);
     }
     .process__steps::after { transform-origin: left; transform: scaleX(var(--progress)); }
     .process__step { display: grid; grid-template-rows: auto 1fr; gap: var(--space-4); }
-    .process__panel { grid-template-rows: auto auto 1fr; }
-    .process__mini { align-self: end; }
     .process__node { position: relative; left: auto; }
   }
   @media (prefers-reduced-motion: reduce) {

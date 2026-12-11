@@ -13,19 +13,15 @@ import { site } from '../content/site';
 </section>
 
 <script>
-  import { onReveal, prefersReducedMotion } from '../motion/reveal';
-  import { playScene } from '../motion/scenes';
-
-  for (const scene of document.querySelectorAll<HTMLElement>('#services [data-scene]')) {
-    // Hold the moving parts back only when JS runs and motion is allowed; otherwise the final frame shows.
-    if (!prefersReducedMotion()) scene.dataset.pending = 'true';
-    onReveal(scene, () => playScene(scene), { threshold: 0.4 });
+  import { onReveal } from '../motion/reveal';
+  for (const card of document.querySelectorAll<HTMLElement>('[data-service]')) {
+    onReveal(card, () => { card.dataset.revealed = 'true'; });
   }
 </script>
 
 <style>
-  .services__grid { display: grid; gap: var(--space-5); margin-top: var(--space-7); }
-  @media (min-width: 48rem) {
-    .services__grid { grid-template-columns: repeat(3, 1fr); }
+  .services__grid { display: grid; gap: 1.3rem; margin-top: 2.5rem; }
+  @media (min-width: 59rem) {
+    .services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>

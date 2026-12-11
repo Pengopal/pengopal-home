@@ -32,8 +32,13 @@ test('the page loads without errors and fits a phone screen', async ({ page }) =
   await page.route('https://challenges.cloudflare.com/**', (r) => r.abort());
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText('Software and AI, built end to end.');
-  for (const demo of ['https://employee.pengopal.com', 'https://opa.pengopal.com', 'https://tenantry.pengopal.com']) {
-    await expect(page.locator(`section#work a[href="${demo}"]`)).toBeVisible();
+  for (const [name, url] of [
+    ['PengEmployee', 'https://employee.pengopal.com'],
+    ['PengOPA', 'https://opa.pengopal.com'],
+    ['Tenantry', 'https://tenantry.pengopal.com'],
+  ]) {
+    await page.getByRole('tab', { name }).click();
+    await expect(page.locator(`section#work a[href="${url}"]`)).toBeVisible();
   }
 
   await page.locator('#contact').scrollIntoViewIfNeeded();
@@ -41,6 +46,29 @@ test('the page loads without errors and fits a phone screen', async ({ page }) =
   await page.setViewportSize({ width: 375, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   expect(errors).toEqual([]);
+});
+
+test('the product previews update and a case study links back to its project', async ({ page }) => {
+  await page.goto('/');
+  const panel = page.getByRole('tabpanel');
+  await page.getByLabel('Test order in dollars').fill('199');
+  await page.getByRole('button', { name: 'Run' }).click();
+  await expect(panel.locator('output')).toContainText('No match');
+  await page.getByLabel('Test order in dollars').fill('200');
+  await page.getByRole('button', { name: 'Run' }).click();
+  await expect(panel.locator('output')).toContainText('15% discount');
+
+  await page.getByRole('tab', { name: 'PengOPA' }).press('ArrowRight');
+  await page.getByRole('slider', { name: /Hours per week/ }).press('ArrowLeft');
+  await expect(panel.locator('output')).toContainText('34,476');
+  await page.getByRole('tab', { name: 'Tenantry' }).click();
+  await panel.getByRole('button', { name: 'Orbit' }).click();
+  await expect(panel.getByText('Continue with Orbit SSO')).toBeVisible();
+  await panel.getByRole('link', { name: /View case study/ }).click();
+  await expect(page.locator('h1')).toHaveText('Tenantry');
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://pengopal.com/work/tenantry/');
+  await page.getByRole('link', { name: /Selected work/ }).click();
+  await expect(page.getByRole('tab', { name: 'Tenantry' })).toHaveAttribute('aria-selected', 'true');
 });
 
 test('the contact form sends an enquiry and says thank you', async ({ page }) => {

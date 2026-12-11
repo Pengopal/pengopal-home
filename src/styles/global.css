@@ -28,16 +28,9 @@ section[id] { scroll-margin-top: var(--header-h); }
 
 .container { width: min(100% - 2 * var(--gutter), var(--content-max)); margin-inline: auto; }
 
-.opal-text {
-  /* The gradient underneath gives the clipped text a fill until (or if) the texture never arrives. */
-  background: var(--opal-mosaic) 0 0 / var(--opal-mosaic-size-text) auto, var(--opal-text-fallback);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: var(--opal-mosaic-dim);
-  animation: opal-drift var(--opal-drift) linear infinite;
-}
-@keyframes opal-drift { to { background-position: calc(-1 * var(--opal-mosaic-size-text)) 0; } }
+.opal-text { color: var(--accent); }
+h2 { letter-spacing: -.045em; }
+h3 { letter-spacing: -.03em; }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -58,26 +51,15 @@ section[id] { scroll-margin-top: var(--header-h); }
   transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out),
     border-color var(--dur-1) var(--ease-out);
 }
-.btn--primary {
-  /* Navy with white text (15.5:1), framed by a drifting opal-mosaic border (spec v2 §2). */
-  background-color: var(--ink);
-  background-image: linear-gradient(var(--ink), var(--ink)), var(--opal-mosaic);
-  background-origin: padding-box, border-box;
-  background-clip: padding-box, border-box;
-  background-size: auto, var(--opal-mosaic-size-border) auto;
-  border: var(--btn-mosaic-w) solid transparent;
-  color: var(--white);
-  animation: btn-mosaic-drift var(--opal-drift) linear infinite;
-}
-.btn--primary:hover { box-shadow: 0 var(--space-2) var(--space-5) var(--opal-glow); }
-@keyframes btn-mosaic-drift { to { background-position: 0 0, calc(-1 * var(--opal-mosaic-size-border)) 0; } }
-@media (prefers-reduced-motion: reduce) { .opal-text, .btn--primary { animation: none; } }
+.btn--primary { background: var(--text); color: var(--bg); font-size: 1rem; }
+.btn--primary:hover { background: var(--accent); }
+.btn--primary span { font-size: 1.25em; }
 .btn--secondary { background: transparent; color: var(--text); border-color: var(--border); }
 .btn--secondary:hover { border-color: var(--text); }
 .btn[disabled], .btn[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
 
 /* Vertical rhythm between page sections. */
-.section { padding-block: var(--space-9); }
+.section { padding-block: clamp(3.5rem, 6vw, 6rem); }
 
 /* Flying code characters: services icon assembly and the contact success burst. */
 .glyph-fly {
@@ -97,15 +79,3 @@ section[id] { scroll-margin-top: var(--header-h); }
   margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--fs-label); line-height: var(--lh-label);
   letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
 }
-
-/* Service scene motion (spec v2 §3.2); stopped under reduced motion in ServiceCard. */
-@keyframes scene-drift { to { background-position: calc(-1 * var(--opal-mosaic-size-border)) 0; } }
-@keyframes scene-pulse { 50% { opacity: 0.35; } }
-@keyframes scene-dash { to { background-position: var(--space-3) 0; } }
-
-/* Decorative, continuously running animations stay paused until the page has loaded and gone idle
-   (html[data-motion="on"], set in Base.astro), so they never slow the first paint. */
-html:not([data-motion='on']) :is(.opal-text, .btn--primary, .project__shot, [data-scene] *) {
-  animation-play-state: paused;
-}
-

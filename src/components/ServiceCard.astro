@@ -1,42 +1,38 @@
 ---
 import type { Service } from '../content/site';
-import SceneWeb from './scenes/SceneWeb.astro';
-import SceneAI from './scenes/SceneAI.astro';
-import SceneIdentity from './scenes/SceneIdentity.astro';
-
 interface Props { service: Service }
 const { service } = Astro.props;
-const Scene = { web: SceneWeb, ai: SceneAI, identity: SceneIdentity }[service.id];
 ---
-<article class="service" aria-labelledby={`service-${service.id}`}>
-  <div class="service__viz"><Scene /></div>
-  <div class="service__body">
-    <h3 id={`service-${service.id}`}>{service.title}</h3>
-    <p class="service__outcome">{service.outcome}</p>
-    <ul class="service__list">
-      {service.deliverables.map((d) => <li>{d}</li>)}
-    </ul>
-  </div>
+<article class="service" data-service={service.id} aria-labelledby={`service-${service.id}`}>
+  <div class="illustration" aria-hidden="true"></div>
+  <h3 id={`service-${service.id}`}>{service.title}</h3>
+  <p>{service.outcome}</p>
+  <ul>
+    {service.deliverables.map(deliverable => <li>{deliverable}</li>)}
+  </ul>
 </article>
 
 <style>
   .service {
-    display: flex; flex-direction: column; overflow: hidden; background: var(--surface);
-    border: var(--border-w) solid var(--border); border-radius: var(--radius-card);
+    display: flex; flex-direction: column; padding: clamp(1.4rem, 2.1vw, 2rem);
+    border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(150deg, var(--bg-soft), var(--surface) 68%);
   }
-  .service__viz {
-    position: relative; height: var(--scene-h); overflow: hidden;
-    background: var(--bg-soft); border-bottom: var(--border-w) solid var(--border);
+  .illustration {
+    width: 6.5rem; aspect-ratio: 1; margin: 0 0 1.25rem -.5rem;
+    background: url('/brand/opal-services.webp') left center / 300% auto no-repeat;
+    filter: drop-shadow(0 8px 12px #2368ed22);
   }
-  .service__body { display: grid; gap: var(--space-2); padding: var(--space-5); }
-  .service__outcome { margin: 0; color: var(--muted); }
-  .service__list { margin: var(--space-2) 0 0; padding-left: var(--space-5); display: grid; gap: var(--space-1); }
-
-  /* Scene behaviour shared by all three scenes. */
-  .service :global(.scene) { position: absolute; inset: 0; }
-  .service :global(.scene[data-pending] [data-step]:not([data-on])) { visibility: hidden; opacity: 0; }
-  .service :global(.scene [data-step]) { transition: opacity var(--dur-1) var(--ease-out); }
-  @media (prefers-reduced-motion: reduce) {
-    .service :global(.scene *) { animation: none !important; }
+  [data-service="ai"] .illustration { background-position: center; }
+  [data-service="identity"] .illustration { background-position: right; }
+  h3 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); }
+  p { margin: .7rem 0 1.5rem; color: var(--muted); }
+  ul { margin: auto 0 0; padding: 1rem 0 0; list-style: none; border-top: 1px solid var(--border); font-size: .95rem; }
+  li { display: flex; align-items: baseline; gap: .7rem; padding-block: .22rem; }
+  li::before { content: ''; width: .4rem; height: .4rem; flex: none; background: var(--accent); transform: rotate(45deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .illustration { transition: transform var(--dur-1) var(--ease-out); }
+    .service:hover .illustration { transform: translateY(-6px) rotate(-5deg); }
+    .service[data-revealed] .illustration { animation: rise .65s var(--ease-out); }
+    @keyframes rise { from { opacity: .3; transform: translateY(15px) rotate(-8deg); } }
   }
 </style>

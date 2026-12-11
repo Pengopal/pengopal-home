@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import ProjectLinks from '../../components/ProjectLinks.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import { site, type Project } from '../../content/site';
+
+export function getStaticPaths() {
+  return site.projects.map(project => ({ params: { project: project.id }, props: { project } }));
+}
+interface Props { project: Project }
+const { project } = Astro.props;
+const [main, ...otherShots] = project.shots;
+---
+<Base title={`${project.name} | Pengopal`} description={project.summary}>
+  <Header base="/" />
+  <main id="main">
+    <section class="overview">
+      <div class="container">
+        <a class="back" href={`/#${project.id}`}>← {site.sections.work}</a>
+        <div class="intro">
+          <div>
+            <h1>{project.name}</h1>
+            <p>{project.pitch}</p>
+            <ProjectLinks project={project} />
+          </div>
+          <a href={main.src} target="_blank" rel="noopener">
+            <img src={main.src} alt={main.alt} width={main.width} height={main.height} />
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="container section">
+      <h2>{project.tagline}</h2>
+      <dl>
+        {project.stats.map(stat => <div><dt>{stat.value}</dt><dd>{stat.label}</dd></div>)}
+      </dl>
+      <div class="study">
+        <div>
+          {project.tiers?.map(tier => <div><h3>{tier.name}</h3><p>{tier.body}</p></div>)}
+          <h3>Architecture</h3>
+          <p>{project.architecture}</p>
+          <ul>{project.stack.map(tech => <li>{tech}</li>)}</ul>
+        </div>
+        <div class="screens">
+          {otherShots.map(shot => (
+            <a href={shot.src} target="_blank" rel="noopener">
+              <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Contact />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .overview { background: var(--feature-bg); color: var(--feature-text); padding-block: 2.5rem 4rem; }
+  .back { color: var(--project-accent); font-size: 1rem; text-underline-offset: 5px; }
+  .intro, .study { display: grid; align-items: center; gap: 2rem; margin-top: 2rem; }
+  h1 { font-size: clamp(2.1rem, 8vw, 4rem); letter-spacing: -.055em; }
+  p, dd { color: var(--muted); margin: .6rem 0 1.7rem; }
+  .overview p { color: var(--feature-muted); margin-top: 1rem; }
+  img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 40px #0c224322; }
+  dl { display: grid; gap: 1rem; margin-block: 2.25rem; border-block: 1px solid var(--border); padding-block: 2rem; }
+  dt { font-size: 2.4rem; line-height: 1.2; font-weight: 700; color: var(--accent); }
+  dd { margin-bottom: 0; }
+  ul { display: flex; flex-wrap: wrap; padding: 0; gap: .5rem; list-style: none; }
+  li { background: var(--bg-soft); font: .85rem var(--font-mono); padding: .5rem .75rem; border-radius: .5rem; }
+  .screens { display: grid; gap: 1rem; align-items: center; grid-template-columns: 2fr 1fr; }
+  @media (min-width: 48rem) {
+    dl { grid-template-columns: repeat(3, 1fr); }
+    h1 { font-size: min(4.65vw, 4.2rem); }
+    .intro, .study { grid-template-columns: 41% 53%; gap: 6%; }
+  }
+</style>
