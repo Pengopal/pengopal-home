@@ -124,7 +124,7 @@ test('the 404 page, robots.txt and sitemap are served', async ({ page, request }
   expect(robots).toContain('Disallow: /api/');
   const index = await request.get('/sitemap-index.xml');
   expect(index.status()).toBe(200);
-  for (const product of ['employee', 'opa', 'tenantry']) {
+  for (const product of ['employee', 'opa', 'lift', 'tenantry']) {
     expect(await index.text()).toContain(`<loc>https://${product}.pengopal.com/sitemap.xml</loc>`);
   }
 });
