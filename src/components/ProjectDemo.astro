@@ -1,7 +1,8 @@
 ---
-import { checkout, bakery, workspace } from '../content/showcase';
+import { checkout, bakery, lift, workspace } from '../content/showcase';
 interface Props { id: string }
 const { id } = Astro.props;
+const rowY = (floor: number) => (lift.floors - floor) * 26 + 2;
 ---
 <div class="preview" data-demo={id} hidden>
   {id === 'peng-opa' && (
@@ -45,6 +46,40 @@ const { id } = Astro.props;
       <small>{bakery.note}</small>
     </div>
   )}
+  {id === 'peng-lift' && (
+    <div data-lift>
+      <h4>{lift.title}</h4>
+      <div class="companies" role="group" aria-label={lift.rules}>
+        <button type="button" data-rule="nearest" aria-pressed="true">{lift.nearest}</button>
+        <button type="button" data-rule="zoning" aria-pressed="false">{lift.zoning}</button>
+      </div>
+      <div class="lift">
+        <svg class="tower" viewBox="0 0 250 212" aria-hidden="true">
+          {Array.from({ length: lift.floors }, (_, i) => i + 1).map(floor => (
+            <g class="floor" data-floor={floor}>
+              <rect x="1" y={rowY(floor)} width="248" height="24" rx="4" />
+              <text x="14" y={rowY(floor) + 17}>{floor}</text>
+              <g class="rider"><circle cx="48" cy={rowY(floor) + 7.5} r="3.5" /><path d={`M42.5 ${rowY(floor) + 21}v-3.5a5.5 5.5 0 0 1 11 0v3.5z`} /></g>
+            </g>
+          ))}
+          {lift.cars.map((floor, i) => (
+            <g class="car" data-car={i}>
+              <rect class="shaft" x={82 + i * 54} y="2" width="44" height="206" rx="4" />
+              <rect class="cab" x={86 + i * 54} y={rowY(floor) + 2} width="36" height="20" rx="3" />
+              <text x={104 + i * 54} y={rowY(floor) + 17}>{i + 1}</text>
+            </g>
+          ))}
+        </svg>
+        <div>
+          <label class="slider">{lift.floor}<span data-at></span>
+            <input type="range" name="floor" min="2" max={lift.floors} step="1" value="5" />
+          </label>
+          <output class="result" aria-live="polite"></output>
+          <small></small>
+        </div>
+      </div>
+    </div>
+  )}
   {id === 'tenantry' && (
     <div data-workspace>
       <h4>{workspace.title}</h4>
@@ -68,7 +103,7 @@ const { id } = Astro.props;
 </div>
 
 <script>
-  import { bakery, checkout } from '../content/showcase';
+  import { bakery, checkout, lift } from '../content/showcase';
   const policy = document.querySelector<HTMLFormElement>('[data-checkout]');
   if (policy) {
     const result = policy.querySelector('output')!;
@@ -103,6 +138,33 @@ const { id } = Astro.props;
     };
     budget.addEventListener('input', calculate);
     calculate();
+  }
+
+  const tower = document.querySelector<HTMLElement>('[data-lift]');
+  if (tower) {
+    const slider = tower.querySelector<HTMLInputElement>('[name="floor"]')!;
+    const rules = tower.querySelectorAll<HTMLButtonElement>('[data-rule]');
+    let rule: keyof typeof lift.note = 'nearest';
+    const dispatch = () => {
+      const floor = slider.valueAsNumber;
+      const away = lift.cars.map(at => Math.abs(at - floor));
+      const car = rule === 'nearest'
+        ? away.indexOf(Math.min(...away))
+        : Math.floor((floor - 2) * lift.cars.length / (lift.floors - 1));
+      tower.querySelector('[data-at]')!.textContent = slider.value;
+      tower.querySelectorAll<SVGElement>('.floor').forEach(row => row.classList.toggle('calling', row.dataset.floor === slider.value));
+      tower.querySelectorAll<SVGElement>('.car').forEach(el => el.classList.toggle('chosen', el.dataset.car === String(car)));
+      const distance = away[car] === 0 ? 'already here' : `${away[car]} ${away[car] === 1 ? 'floor' : 'floors'} away`;
+      tower.querySelector('output')!.value = `Car ${car + 1} · ${distance}`;
+      tower.querySelector('small')!.textContent = lift.note[rule];
+    };
+    rules.forEach(button => button.addEventListener('click', () => {
+      rule = button.dataset.rule as typeof rule;
+      rules.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      dispatch();
+    }));
+    slider.addEventListener('input', dispatch);
+    dispatch();
   }
 
   const companies = document.querySelectorAll<HTMLButtonElement>('[data-workspace] button');
@@ -167,6 +229,20 @@ const { id } = Astro.props;
   .slider input { grid-column: 1/-1; margin: 0; height: 2rem; accent-color: var(--sky); }
   small { display: block; color: var(--feature-muted); margin-top: .75rem; }
   .companies { margin: 1.25rem 0; justify-content: center; }
+  .lift { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 2rem); align-items: center; }
+  .tower { display: block; width: 100%; font: 600 12px var(--font-mono); text-anchor: middle; }
+  .tower text { fill: var(--feature-muted); }
+  .floor rect { fill: #ffffff08; }
+  .rider { fill: #ffd447; visibility: hidden; }
+  .calling rect { fill: #ffd44726; }
+  .calling text { fill: #ffd447; }
+  .calling .rider { visibility: visible; }
+  .shaft { fill: #0a1224b3; stroke: var(--line); }
+  .cab { fill: #344862; }
+  .tower .car text { fill: white; }
+  .chosen .shaft { stroke: var(--sky); }
+  .chosen .cab { fill: var(--sky); }
+  .tower .chosen text { fill: #08162e; }
   .login { --brand: #82ccff; text-align: center; background: #ffffff08; border-radius: 10px; padding: 1.1rem; }
   .login:nth-child(2) { --brand: #b8a4ff; }
   .login small:first-child { margin: 0; }
@@ -180,6 +256,8 @@ const { id } = Astro.props;
     .rules, .test { font-size: clamp(.74rem, 3.3vw, .9rem); }
     select, .rules label, .test label, button { padding: .65em .45em; }
     .companies button { padding-inline: 1.25em; }
+    .lift { grid-template-columns: 1fr; }
+    .tower { max-width: 17rem; margin-inline: auto; }
     .test button { flex-grow: 1; }
   }
   @media (max-width: 22rem) {
