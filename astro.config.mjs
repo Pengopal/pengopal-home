@@ -13,6 +13,7 @@ export default defineConfig({
       customSitemaps: [
         'https://employee.pengopal.com/sitemap.xml',
         'https://opa.pengopal.com/sitemap.xml',
+        'https://lift.pengopal.com/sitemap.xml',
         'https://tenantry.pengopal.com/sitemap.xml',
       ],
     }),
