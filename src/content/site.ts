@@ -108,6 +108,35 @@ export const site: Site = {
   ],
   projects: [
     {
+      id: 'peng-employee',
+      name: 'PengEmployee',
+      tagline: 'Who should you hire first?',
+      summary: 'Describe your business to get a hiring plan with local wages and yearly costs for each role in Canada, the US or the UK.',
+      architecture: 'A Cloudflare Worker searches occupations by country. A language model ranks the matches and explains the choices. The app calculates costs from published wage data stored in D1.',
+      stack: ['React', 'TypeScript', 'Cloudflare Workers', 'Workers AI', 'D1'],
+      logo: { src: '/work/peng-employee/logo-dark.svg', width: 308, height: 58, alt: 'PengEmployee' },
+      pitch:
+        'Who to hire first, what they earn near you, and what they really cost, for small businesses in Canada, the US and the UK. A few sentences about the business become an ordered hiring plan with local wages and the full yearly cost, from official government data.',
+      stats: [
+        { value: '3', label: 'countries: Canada, the US and the UK' },
+        { value: '2', label: 'ways to plan: ranked or by budget' },
+        { value: '0', label: 'numbers made up by the AI' },
+      ],
+      tiers: [
+        { name: 'Ranked', body: 'Who to hire first, next and as you grow, each with a one-line reason.' },
+        { name: 'Budget', body: 'Say what you can spend a month or a year, and see which roles fit now and which wait.' },
+      ],
+      links: {
+        demo: { label: 'Live demo', href: 'https://employee.pengopal.com' },
+        code: { label: 'View code', href: 'https://github.com/Pengopal/peng-employee' },
+      },
+      shots: [
+        { src: '/work/peng-employee/plan.webp', alt: 'A hiring plan for a bakery in Halifax: bakers first, with the local wage range and the yearly cost', width: 800, height: 500, role: 'main' },
+        { src: '/work/peng-employee/landing.webp', alt: 'PengEmployee home: know who to hire first and what they will cost, with an example plan for a retail bakery', width: 800, height: 500, role: 'back' },
+        { src: '/work/peng-employee/budget.webp', alt: 'Plan at a glance for a taco truck in Austin: the hires fit within a yearly budget, with save, print and start-over buttons', width: 400, height: 457, role: 'front' },
+      ],
+    },
+    {
       id: 'peng-opa',
       name: 'PengOPA',
       tagline: 'Write a rule. Test a decision.',
@@ -137,32 +166,32 @@ export const site: Site = {
       ],
     },
     {
-      id: 'peng-employee',
-      name: 'PengEmployee',
-      tagline: 'Who should you hire first?',
-      summary: 'Describe your business to get a hiring plan with local wages and yearly costs for each role in Canada, the US or the UK.',
-      architecture: 'A Cloudflare Worker searches occupations by country. A language model ranks the matches and explains the choices. The app calculates costs from published wage data stored in D1.',
-      stack: ['React', 'TypeScript', 'Cloudflare Workers', 'Workers AI', 'D1'],
-      logo: { src: '/work/peng-employee/logo-dark.svg', width: 308, height: 58, alt: 'PengEmployee' },
+      id: 'peng-lift',
+      name: 'PengLift',
+      tagline: 'Which elevator should come for you?',
+      summary: 'Two towers get the same passengers but use different dispatch rules. Watch the queues build and see which rule keeps people waiting less.',
+      architecture: 'The simulation engine has no rendering code, so tests run it directly. It sends the same seeded passengers to both towers, and Three.js draws them. Without WebGL, a canvas renderer takes over. The site is static files on Cloudflare Workers.',
+      stack: ['TypeScript', 'Three.js', 'Vite', 'Cloudflare Workers'],
+      logo: { src: '/work/peng-lift/logo-dark.svg', width: 36, height: 36, alt: 'PengLift' },
       pitch:
-        'Who to hire first, what they earn near you, and what they really cost, for small businesses in Canada, the US and the UK. A few sentences about the business become an ordered hiring plan with local wages and the full yearly cost, from official government data.',
+        'Press the call button and a dispatcher decides which car comes. PengLift makes that choice visible: two algorithms run side by side in 3D on the same passengers, with live waits, ride times and travel.',
       stats: [
-        { value: '3', label: 'countries: Canada, the US and the UK' },
-        { value: '2', label: 'ways to plan: ranked or by budget' },
-        { value: '0', label: 'numbers made up by the AI' },
+        { value: '9', label: 'dispatch algorithms to compare' },
+        { value: '5', label: 'traffic patterns, from morning rush to manual calls' },
+        { value: '0', label: 'accounts or servers: it all runs in the browser' },
       ],
       tiers: [
-        { name: 'Ranked', body: 'Who to hire first, next and as you grow, each with a one-line reason.' },
-        { name: 'Budget', body: 'Say what you can spend a month or a year, and see which roles fit now and which wait.' },
+        { name: 'Watch and compare', body: 'Change the floors, cars and traffic, or send your own rider. A live ranking covers all nine algorithms.' },
+        { name: 'Learn each algorithm', body: 'Every algorithm has a page with a step-by-step animation, a worked example and its trade-offs.' },
       ],
       links: {
-        demo: { label: 'Live demo', href: 'https://employee.pengopal.com' },
-        code: { label: 'View code', href: 'https://github.com/Pengopal/peng-employee' },
+        demo: { label: 'Live demo', href: 'https://lift.pengopal.com' },
+        code: { label: 'View code', href: 'https://github.com/Pengopal/peng-lift' },
       },
       shots: [
-        { src: '/work/peng-employee/plan.webp', alt: 'A hiring plan for a bakery in Halifax: bakers first, with the local wage range and the yearly cost', width: 800, height: 500, role: 'main' },
-        { src: '/work/peng-employee/landing.webp', alt: 'PengEmployee home: know who to hire first and what they will cost, with an example plan for a retail bakery', width: 800, height: 500, role: 'back' },
-        { src: '/work/peng-employee/budget.webp', alt: 'Plan at a glance for a taco truck in Austin: the hires fit within a yearly budget, with save, print and start-over buttons', width: 400, height: 457, role: 'front' },
+        { src: '/work/peng-lift/simulator.webp', alt: 'PengLift: two voxel towers side by side, one using Nearest Car and one using Destination Dispatch, with the average wait above each', width: 800, height: 500, role: 'main' },
+        { src: '/work/peng-lift/compare.webp', alt: 'The Compare page: average wait over time for both towers, and a ranking of all nine algorithms', width: 800, height: 500, role: 'back' },
+        { src: '/work/peng-lift/phone.webp', alt: 'PengLift on a phone: the Nearest Car tower with its wait, waiting and served counts', width: 400, height: 426, role: 'front' },
       ],
     },
     {

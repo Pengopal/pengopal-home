@@ -24,6 +24,22 @@ export const bakery = {
   note: 'Sample bakery budget for 52 weeks, before employer costs.',
 };
 
+/** Three parked cars in an eight-floor building, scored by PengLift's own rules (peng-lift/src/simulation.ts). */
+export const lift = {
+  title: 'Which car comes?',
+  rules: 'Dispatch algorithm',
+  nearest: 'Nearest Car',
+  zoning: 'Static Zoning',
+  floor: 'Rider waiting on floor',
+  floors: 8,
+  /** The floor each car is parked on. */
+  cars: [7, 1, 4],
+  note: {
+    nearest: 'The closest car answers.',
+    zoning: 'Each car serves its own band: floors 2–4, 5–6 and 7–8.',
+  },
+};
+
 export const workspace = {
   title: 'Workspace branding',
   select: 'Choose a sample workspace',

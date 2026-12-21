@@ -35,6 +35,7 @@ test('the page loads without errors and fits a phone screen', async ({ page }) =
   for (const [name, url] of [
     ['PengEmployee', 'https://employee.pengopal.com'],
     ['PengOPA', 'https://opa.pengopal.com'],
+    ['PengLift', 'https://lift.pengopal.com'],
     ['Tenantry', 'https://tenantry.pengopal.com'],
   ]) {
     await page.getByRole('tab', { name }).click();
@@ -51,6 +52,8 @@ test('the page loads without errors and fits a phone screen', async ({ page }) =
 test('the product previews update and a case study links back to its project', async ({ page }) => {
   await page.goto('/');
   const panel = page.getByRole('tabpanel');
+  await expect(page.getByRole('tab')).toHaveText(['PengEmployee', 'PengOPA', 'PengLift', 'Tenantry']);
+  await page.getByRole('tab', { name: 'PengOPA' }).click();
   await page.getByLabel('Test order in dollars').fill('199');
   await page.getByRole('button', { name: 'Run' }).click();
   await expect(panel.locator('output')).toContainText('No match');
@@ -58,9 +61,13 @@ test('the product previews update and a case study links back to its project', a
   await page.getByRole('button', { name: 'Run' }).click();
   await expect(panel.locator('output')).toContainText('15% discount');
 
-  await page.getByRole('tab', { name: 'PengOPA' }).press('ArrowRight');
+  await page.getByRole('tab', { name: 'PengOPA' }).press('ArrowLeft');
   await page.getByRole('slider', { name: /Hours per week/ }).press('ArrowLeft');
   await expect(panel.locator('output')).toContainText('34,476');
+  await page.getByRole('tab', { name: 'PengLift' }).click();
+  await expect(panel.locator('output')).toHaveText('Car 3 · 1 floor away');
+  await panel.getByRole('button', { name: 'Static Zoning' }).click();
+  await expect(panel.locator('output')).toHaveText('Car 2 · 4 floors away');
   await page.getByRole('tab', { name: 'Tenantry' }).click();
   await panel.getByRole('button', { name: 'Orbit' }).click();
   await expect(panel.getByText('Continue with Orbit SSO')).toBeVisible();
