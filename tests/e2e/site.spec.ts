@@ -36,6 +36,7 @@ test('the page loads without errors and fits a phone screen', async ({ page }) =
     ['PengEmployee', 'https://employee.pengopal.com'],
     ['PengOPA', 'https://opa.pengopal.com'],
     ['PengLift', 'https://lift.pengopal.com'],
+    ['PengSynth', 'https://synth.pengopal.com'],
     ['Tenantry', 'https://tenantry.pengopal.com'],
   ]) {
     await page.getByRole('tab', { name }).click();
@@ -46,13 +47,17 @@ test('the page loads without errors and fits a phone screen', async ({ page }) =
   await page.waitForLoadState('networkidle');
   await page.setViewportSize({ width: 375, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  for (const tab of await page.getByRole('tab').all()) {
+    const box = (await tab.boundingBox())!;
+    expect(box.x + box.width).toBeLessThanOrEqual(375);
+  }
   expect(errors).toEqual([]);
 });
 
 test('the product previews update and a case study links back to its project', async ({ page }) => {
   await page.goto('/');
   const panel = page.getByRole('tabpanel');
-  await expect(page.getByRole('tab')).toHaveText(['PengEmployee', 'PengOPA', 'PengLift', 'Tenantry']);
+  await expect(page.getByRole('tab')).toHaveText(['PengEmployee', 'PengSynth', 'PengOPA', 'PengLift', 'Tenantry']);
   await page.getByRole('tab', { name: 'PengOPA' }).click();
   await page.getByLabel('Test order in dollars').fill('199');
   await page.getByRole('button', { name: 'Run' }).click();
@@ -61,13 +66,20 @@ test('the product previews update and a case study links back to its project', a
   await page.getByRole('button', { name: 'Run' }).click();
   await expect(panel.locator('output')).toContainText('15% discount');
 
-  await page.getByRole('tab', { name: 'PengOPA' }).press('ArrowLeft');
+  await page.getByRole('tab', { name: 'PengSynth' }).press('ArrowLeft');
   await page.getByRole('slider', { name: /Hours per week/ }).press('ArrowLeft');
   await expect(panel.locator('output')).toContainText('34,476');
   await page.getByRole('tab', { name: 'PengLift' }).click();
   await expect(panel.locator('output')).toHaveText('Car 3 · 1 floor away');
   await panel.getByRole('button', { name: 'Static Zoning' }).click();
   await expect(panel.locator('output')).toHaveText('Car 2 · 4 floors away');
+  await page.getByRole('tab', { name: 'PengSynth' }).click();
+  await expect(panel.locator('output')).toHaveText('1 row fits, so it’s hers');
+  await panel.getByLabel('She was born in 1987').uncheck();
+  await expect(panel.locator('output')).toHaveText('831 rows fit');
+  await panel.getByLabel('She was born in 1987').check();
+  await panel.getByRole('button', { name: 'Synthetic copy' }).click();
+  await expect(panel.locator('output')).toHaveText('8 rows fit, and none is hers');
   await page.getByRole('tab', { name: 'Tenantry' }).click();
   await panel.getByRole('button', { name: 'Orbit' }).click();
   await expect(panel.getByText('Continue with Orbit SSO')).toBeVisible();
@@ -124,7 +136,7 @@ test('the 404 page, robots.txt and sitemap are served', async ({ page, request }
   expect(robots).toContain('Disallow: /api/');
   const index = await request.get('/sitemap-index.xml');
   expect(index.status()).toBe(200);
-  for (const product of ['employee', 'opa', 'lift', 'tenantry']) {
+  for (const product of ['employee', 'opa', 'lift', 'synth', 'tenantry']) {
     expect(await index.text()).toContain(`<loc>https://${product}.pengopal.com/sitemap.xml</loc>`);
   }
 });

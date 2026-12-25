@@ -1,5 +1,5 @@
 ---
-import { checkout, bakery, lift, workspace } from '../content/showcase';
+import { checkout, bakery, lift, nadia, workspace } from '../content/showcase';
 interface Props { id: string }
 const { id } = Astro.props;
 const rowY = (floor: number) => (lift.floors - floor) * 26 + 2;
@@ -80,6 +80,21 @@ const rowY = (floor: number) => (lift.floors - floor) * 26 + 2;
       </div>
     </div>
   )}
+  {id === 'peng-synth' && (
+    <div data-nadia>
+      <h4>{nadia.title}</h4>
+      <div class="companies" role="group" aria-label={nadia.files}>
+        <button type="button" data-file="real" aria-pressed="true">{nadia.real}</button>
+        <button type="button" data-file="synthetic" aria-pressed="false">{nadia.synthetic}</button>
+      </div>
+      <div class="facts">
+        <div>{nadia.every}<b data-left></b></div>
+        {nadia.facts.map(fact => <label><input type="checkbox" checked />{fact}<b data-left></b></label>)}
+      </div>
+      <output class="result" aria-live="polite"></output>
+      <small><span data-note></span> {nadia.fictional}</small>
+    </div>
+  )}
   {id === 'tenantry' && (
     <div data-workspace>
       <h4>{workspace.title}</h4>
@@ -103,7 +118,7 @@ const rowY = (floor: number) => (lift.floors - floor) * 26 + 2;
 </div>
 
 <script>
-  import { bakery, checkout, lift } from '../content/showcase';
+  import { bakery, checkout, lift, nadia } from '../content/showcase';
   const policy = document.querySelector<HTMLFormElement>('[data-checkout]');
   if (policy) {
     const result = policy.querySelector('output')!;
@@ -165,6 +180,36 @@ const rowY = (floor: number) => (lift.floors - floor) * 26 + 2;
     }));
     slider.addEventListener('input', dispatch);
     dispatch();
+  }
+
+  const search = document.querySelector<HTMLElement>('[data-nadia]');
+  if (search) {
+    const files = search.querySelectorAll<HTMLButtonElement>('[data-file]');
+    const facts = [...search.querySelectorAll<HTMLInputElement>('input')];
+    const left = search.querySelectorAll('[data-left]');
+    let file: keyof typeof nadia.counts = 'real';
+    const count = (n: number) => n.toLocaleString('en-US');
+    const look = () => {
+      const counts = nadia.counts[file];
+      let known = 0;
+      left[0].textContent = count(counts[0]);
+      facts.forEach((fact, i) => {
+        if (fact.checked) known |= 1 << i;
+        left[i + 1].textContent = fact.checked ? count(counts[known]) : '';
+      });
+      const all = known === counts.length - 1;
+      const output = search.querySelector('output')!;
+      output.dataset.state = all && file === 'real' ? 'declined' : all ? 'success' : 'pending';
+      output.value = all ? nadia.found[file].result : `${count(counts[known])} rows fit`;
+      search.querySelector('[data-note]')!.textContent = all ? nadia.found[file].note : nadia.more;
+    };
+    files.forEach(button => button.addEventListener('click', () => {
+      file = button.dataset.file as typeof file;
+      files.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      look();
+    }));
+    search.addEventListener('change', look);
+    look();
   }
 
   const companies = document.querySelectorAll<HTMLButtonElement>('[data-workspace] button');
@@ -243,6 +288,11 @@ const rowY = (floor: number) => (lift.floors - floor) * 26 + 2;
   .chosen .shaft { stroke: var(--sky); }
   .chosen .cab { fill: var(--sky); }
   .tower .chosen text { fill: #08162e; }
+  .facts { margin-bottom: 1.25rem; }
+  .facts > * { display: flex; align-items: center; gap: .7em; min-height: 2.75rem; border-top: 1px solid var(--line); }
+  .facts label { cursor: pointer; }
+  .facts input { width: 1.15em; height: 1.15em; margin: 0; accent-color: var(--sky); cursor: pointer; }
+  .facts b { margin-left: auto; font-family: var(--font-mono); }
   .login { --brand: #82ccff; text-align: center; background: #ffffff08; border-radius: 10px; padding: 1.1rem; }
   .login:nth-child(2) { --brand: #b8a4ff; }
   .login small:first-child { margin: 0; }

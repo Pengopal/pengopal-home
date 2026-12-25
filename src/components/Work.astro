@@ -84,5 +84,10 @@ import { site } from '../content/site';
     [role="tablist"] { width: 100%; gap: .5rem; justify-content: space-between; }
     button { padding-block: .35rem .95rem; font-size: clamp(.8rem, 3.55vw, 1rem); }
   }
+  /* Five names don't fit on one line of a phone. */
+  @media (max-width: 40rem) {
+    [role="tablist"] { display: grid; grid-template-columns: repeat(3, auto); row-gap: 0; }
+    button { justify-self: start; font-size: 1rem; }
+  }
   @media (max-width: 30rem) { img { display: none; } }
 </style>

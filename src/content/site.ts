@@ -137,6 +137,35 @@ export const site: Site = {
       ],
     },
     {
+      id: 'peng-synth',
+      name: 'PengSynth',
+      tagline: 'Share the patterns. Protect the people.',
+      summary: 'Turn a CSV of real people into one of invented people, right in your browser. You choose how strongly each person is protected.',
+      architecture: 'A Rust engine, compiled to WebAssembly, runs in a Web Worker. It counts the real rows, adds noise to the counts and builds new rows from those counts alone. The app blocks outgoing connections and keeps working offline. The site is static files on Cloudflare Workers.',
+      stack: ['Rust', 'WebAssembly', 'TypeScript', 'React', 'Astro', 'Cloudflare Workers'],
+      logo: { src: '/work/peng-synth/logo-dark.svg', width: 32, height: 32, alt: 'PengSynth' },
+      pitch:
+        'Taking the names out of a file doesn’t hide the people in it. PengSynth makes a synthetic copy instead, with differential privacy: a mathematical limit on what the result can reveal about any one person.',
+      stats: [
+        { value: '3', label: 'privacy levels: strict, balanced and detailed' },
+        { value: '500,000', label: 'synthetic rows at most in one file' },
+        { value: '0', label: 'files uploaded: it all runs in the browser' },
+      ],
+      tiers: [
+        { name: 'What you get', body: 'A CSV with the same columns, invented names and IDs, an accuracy estimate for each column, and a data sheet that explains how it was made.' },
+        { name: 'Know the limits', body: 'It suits files with 1,000 rows or more. Rare values are grouped together, and fine detail can fade.' },
+      ],
+      links: {
+        demo: { label: 'Live demo', href: 'https://synth.pengopal.com' },
+        code: { label: 'View code', href: 'https://github.com/Pengopal/peng-synth' },
+      },
+      shots: [
+        { src: '/work/peng-synth/find-nadia.webp', alt: 'Can you find Nadia in the data? Three facts narrow a file of 20,000 clinic visits down to one row, which shows her diagnosis', width: 800, height: 500, role: 'main' },
+        { src: '/work/peng-synth/result.webp', alt: 'The finished synthetic file: a preview of the invented rows, with buttons to download the CSV and its data sheet', width: 800, height: 500, role: 'back' },
+        { src: '/work/peng-synth/privacy.webp', alt: 'The privacy summary: someone who knows every other row can guess whether a person was in the file at most 64 times in 100', width: 400, height: 433, role: 'front' },
+      ],
+    },
+    {
       id: 'peng-opa',
       name: 'PengOPA',
       tagline: 'Write a rule. Test a decision.',
