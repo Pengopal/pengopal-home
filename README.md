@@ -36,9 +36,9 @@ A transparent WebP illustration renders with the page in light and dark themes. 
 The project tabs switch between a bakery wage calculator, a checkout policy, an elevator dispatcher and a branded sign-in preview. The examples run in the browser using sample data.
 
 - [**PengEmployee**](https://github.com/Pengopal/peng-employee): who to hire first, what they earn locally and what they really cost, for small businesses in Canada, the US and the UK ([live demo](https://employee.pengopal.com)).
+- [**PengSynth**](https://github.com/Pengopal/peng-synth): private synthetic data from a CSV of real people, made in the browser with Rust and WebAssembly ([live demo](https://synth.pengopal.com)).
 - [**PengOPA**](https://github.com/Pengopal/peng-opa): business rules and access policies, decided in milliseconds, on Open Policy Agent ([live demo](https://opa.pengopal.com)).
 - [**PengLift**](https://github.com/Pengopal/peng-lift): elevator dispatch algorithms side by side in 3D, on the same passengers ([live demo](https://lift.pengopal.com)).
-- [**PengSynth**](https://github.com/Pengopal/peng-synth): private synthetic data from a CSV of real people, made in the browser with Rust and WebAssembly ([live demo](https://synth.pengopal.com)).
 - [**Tenantry**](https://github.com/mfurqanwork/tenantry-keycloak-multitenancy): multi-tenant sign-in on Keycloak ([live demo](https://tenantry.pengopal.com)).
 
 Project content lives in `src/content/site.ts`. The homepage previews use `src/components/ProjectDemo.astro` and `src/content/showcase.ts`.
@@ -107,7 +107,7 @@ A small test suite covers what would actually hurt if it broke, and runs on ever
 | Accessibility: WCAG 2.1 AA in light and dark | axe + Playwright | 1 |
 | Types | `astro check` + `tsc` | 0 errors |
 
-Search: `sitemap-index.xml` lists this site's pages and each product's own sitemap (PengEmployee, PengOPA, PengLift, PengSynth, Tenantry), so one submission in Google Search Console covers every Pengopal site. `robots.txt` keeps crawlers off `/api/` and `/ingest`, which only take POSTs from the page.
+Search: `sitemap-index.xml` lists this site's pages and each product's own sitemap (PengEmployee, PengSynth, PengOPA, PengLift, Tenantry), so one submission in Google Search Console covers every Pengopal site. `robots.txt` keeps crawlers off `/api/` and `/ingest`, which only take POSTs from the page.
 
 Lighthouse is run by hand before big changes (last run: 96 performance · 100 accessibility · 100 best practices · 100 SEO).
 

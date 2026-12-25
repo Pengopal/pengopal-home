@@ -57,7 +57,7 @@ test('the page loads without errors and fits a phone screen', async ({ page }) =
 test('the product previews update and a case study links back to its project', async ({ page }) => {
   await page.goto('/');
   const panel = page.getByRole('tabpanel');
-  await expect(page.getByRole('tab')).toHaveText(['PengEmployee', 'PengOPA', 'PengLift', 'PengSynth', 'Tenantry']);
+  await expect(page.getByRole('tab')).toHaveText(['PengEmployee', 'PengSynth', 'PengOPA', 'PengLift', 'Tenantry']);
   await page.getByRole('tab', { name: 'PengOPA' }).click();
   await page.getByLabel('Test order in dollars').fill('199');
   await page.getByRole('button', { name: 'Run' }).click();
@@ -66,7 +66,7 @@ test('the product previews update and a case study links back to its project', a
   await page.getByRole('button', { name: 'Run' }).click();
   await expect(panel.locator('output')).toContainText('15% discount');
 
-  await page.getByRole('tab', { name: 'PengOPA' }).press('ArrowLeft');
+  await page.getByRole('tab', { name: 'PengSynth' }).press('ArrowLeft');
   await page.getByRole('slider', { name: /Hours per week/ }).press('ArrowLeft');
   await expect(panel.locator('output')).toContainText('34,476');
   await page.getByRole('tab', { name: 'PengLift' }).click();
