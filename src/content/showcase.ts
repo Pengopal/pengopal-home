@@ -40,6 +40,27 @@ export const lift = {
   },
 };
 
+/** The clinic example from PengSynth's homepage. The counts come from its engine (peng-synth/web/src/content/hero-data.json). */
+export const nadia = {
+  title: 'Can you find Nadia?',
+  files: 'Which file to look in',
+  real: 'Real file',
+  synthetic: 'Synthetic copy',
+  every: 'Every row in the file',
+  facts: ['She lives in M4C', 'She was born in 1987', 'She’s a woman'],
+  /** Rows that fit, indexed by the ticked facts as bits: 1 for the first fact, 2 for the second, 4 for the third. */
+  counts: {
+    real: [20000, 1606, 223, 9, 10556, 831, 110, 1],
+    synthetic: [20043, 1599, 232, 13, 10552, 835, 145, 8],
+  },
+  found: {
+    real: { result: '1 row fits, so it’s hers', note: 'The file has no names, but this row shows her diagnosis.' },
+    synthetic: { result: '8 rows fit, and none is hers', note: 'PengSynth invented every row in this copy.' },
+  },
+  more: 'Tick every fact you know about her.',
+  fictional: 'Nadia and her clinic are fictional.',
+};
+
 export const workspace = {
   title: 'Workspace branding',
   select: 'Choose a sample workspace',
