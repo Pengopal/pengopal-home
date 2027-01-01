@@ -1,0 +1,17 @@
+---
+import AlMatn from '../../layouts/AlMatn.astro';
+import policy from '../../content/al-matn-privacy.json';
+---
+<AlMatn policy title="Al-Matn Hub privacy policy" description="How Pengopal Technologies handles location, reading history, backups, reminders, updates and deletion in Al-Matn Hub for Android.">
+  <p class="date">Updated {policy.date}</p>
+  <p>{policy.intro}</p>
+  {policy.sections.map(([heading, body]) => (
+    <section>
+      <h2>{heading}</h2>
+      <p>{body}</p>
+    </section>
+  ))}
+  <p>See <a href="https://developer.android.com/guide/playcore/in-app-updates#data-safety">Google’s in-app update disclosures</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+  <h2>Visiting these pages</h2>
+  <p>Our hosting provider, Cloudflare, processes network requests to deliver and protect this website. These app support and privacy pages do not use our site analytics. The site can remember your light or dark theme in this browser.</p>
+</AlMatn>

@@ -1,0 +1,50 @@
+---
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../content/site';
+interface Props { title: string; description: string; policy?: boolean }
+const { title, description, policy } = Astro.props;
+---
+<Base title={`${title} | Pengopal`} description={description}>
+  <Header base="/" />
+  <main id="main" class="container">
+    <aside>
+      <div class="rail">
+        <p>Al-Matn Hub</p>
+        <nav aria-label="Al-Matn Hub">
+          <a href="/al-matn-hub/" aria-current={!policy ? 'page' : undefined}>App &amp; support</a>
+          <a href="/al-matn-hub/privacy/" aria-current={policy ? 'page' : undefined}>Privacy policy</a>
+        </nav>
+      </div>
+    </aside>
+    <article>
+      <h1>{title}</h1>
+      <slot />
+      <div class="contact">
+        <h2>Contact Pengopal</h2>
+        <a href={`mailto:${site.contact.email}?subject=Al-Matn%20Hub`}>{site.contact.email}</a>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Base>
+<style>
+  main { display: grid; grid-template-columns: 1fr 3fr; gap: var(--space-7); padding-block: var(--space-8); }
+  .rail { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+  .rail p { margin: 0 0 var(--space-3); font-weight: var(--fw-heading); }
+  nav { display: flex; flex-wrap: wrap; flex-direction: column; gap: var(--space-3); }
+  a, article :global(a) { color: var(--accent); text-underline-offset: var(--space-1); }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a[aria-current], nav a:hover { color: var(--text); text-decoration: underline; }
+  article { max-width: 43rem; overflow-wrap: anywhere; }
+  h1 { font-size: var(--fs-h2); text-wrap: balance; }
+  article :global(h2) { margin-block: var(--space-6) var(--space-2); font-size: var(--fs-h3); letter-spacing: var(--ls-h1); }
+  article :global(p) { margin-block: var(--space-2) var(--space-4); color: var(--muted); }
+  article :global(.date) { font: var(--fs-label)/var(--lh-label) var(--font-mono); }
+  .contact { margin-top: var(--space-7); border-top: var(--border-w) solid var(--border); }
+  @media (max-width: 48rem) {
+    main { grid-template-columns: 1fr; gap: var(--space-6); padding-block: var(--space-6); }
+    nav { flex-direction: row; gap: var(--space-5); }
+  }
+</style>

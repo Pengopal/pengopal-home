@@ -28,7 +28,7 @@ function optedOut(): boolean {
   return n.globalPrivacyControl === true || n.doNotTrack === '1';
 }
 
-const enabled = !!KEY && typeof window !== 'undefined' && !optedOut();
+const enabled = !!KEY && typeof window !== 'undefined' && !window.location.pathname.startsWith('/al-matn-hub') && !optedOut();
 const visitorId = enabled ? uuidv7() : '';
 const sessionId = visitorId;
 
